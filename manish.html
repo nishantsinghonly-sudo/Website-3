@@ -1,0 +1,56 @@
+!-- index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TopFollow</title>
+</head>
+<body>
+    <h1>TopFollow</h1>
+    <button><a href="{{ url_for('login') }}">Login</a></button>
+</body>
+</html>
+
+<!-- login.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<body>
+    <h1>Login</h1>
+    <form action="{{ url_for('login') }}" method="post">
+        <input type="text" name="phone_number" placeholder="Enter your phone number">
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
+
+<!-- otp.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OTP</title>
+</head>
+<body>
+    <h1>OTP</h1>
+    <form action="{{ url_for('otp') }}" method="post">
+        <input type="hidden" name="phone_number" value="{{ request.args.get('phone_number') }}">
+        <input type="text" name="otp" placeholder="Enter OTP">
+        <button type="submit">Submit</button>
+    </form>
+    <p>Time remaining: {{ time }} second</p>
+    <p>You will receive OTP in your Telegram app.</p>
+</body>
+</html>
+
+<!-- reward.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reward</title>
+</head>
+<body>
+    <h1>Reward</h1>
+    <p>Thank you for registering.</p>
+</body>
+</html>
